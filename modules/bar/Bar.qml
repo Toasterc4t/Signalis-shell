@@ -17,8 +17,6 @@ PanelWindow {
     implicitHeight: 30
     color: Theme.colBg
 
-    //"   achtung    " +
-
     SystemClock {
         id: clock
         precision: SystemClock.Seconds
@@ -27,22 +25,17 @@ PanelWindow {
     RowLayout {
         anchors.fill: parent
         anchors.margins: 8
-        
-        
+
         Workspaces{}
         
-
         Item {Layout.fillWidth: true }
 
         Text {
         anchors.centerIn: parent
-        text: Qt.formatDateTime(clock.date, "dd/MM/yyyy") + "   "  + Qt.formatDateTime(clock.date, "HH:mm:ss")
+        text: Qt.formatDateTime(clock.date, "dd/MM/yyyy") + "   achtung     "  + Qt.formatDateTime(clock.date, "HH:mm:ss")
         color: Theme.colTxt
         font { family: Theme.fontFamily; pixelSize: Theme.fontSize; bold: true }
         }
-
-        Item {Layout.fillWidth: true }
-
 
         Text {
             text: "CPU: " + SysStats.cpuUsage + "%   GPU: " + SysStats.gpuUsage + "%  SSD: " + SysStats.storageUsage + "%   RAM: " + SysStats.ramUsage + "%"
